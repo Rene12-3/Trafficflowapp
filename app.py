@@ -81,7 +81,7 @@ st.markdown("---")
 # --- Load Data & Model ---
 @st.cache_data
 def load_data():
-    df = pd.read_csv("data/merged_traffic.csv")
+    df = pd.read_csv("Data/merged_traffic.csv")
     df['geometry'] = df.apply(lambda row: Point(row['longitude'], row['latitude']), axis=1)
     gdf = gpd.GeoDataFrame(df, geometry='geometry')
     if 'hour' not in gdf.columns:
@@ -91,7 +91,7 @@ def load_data():
     return gdf
 
 df = load_data()
-model_path = "models/traffic_model.joblib"
+model_path = "Models/traffic_model.joblib"
 model = joblib.load(model_path)
 
 # --- Sidebar ---
@@ -156,8 +156,8 @@ with tabs[0]:
 
 # --- Tab 2: Traffic Map ---
 with tabs[1]:
-    st.subheader("📍 Nairobi Traffic Locations")
-    st.markdown("Map showing sampled traffic locations in Nairobi.")
+    st.subheader("📍 Sampled traffic locations (illustrative)")
+    st.markdown("The dataset carries a single placeholder coordinate, so this map is illustrative. It is not a map of Nairobi traffic.")
     m = folium.Map(location=[-1.2921, 36.8219], zoom_start=12)
     for _, row in df.sample(500).iterrows():
         folium.CircleMarker(location=[row['latitude'], row['longitude']],
